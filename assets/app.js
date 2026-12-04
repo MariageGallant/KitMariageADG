@@ -130,3 +130,21 @@
   ics.addEventListener('click',function(e){if(ics.getAttribute('href')==='#')e.preventDefault()});
   render();
 })();
+/* Nouvelles : pastille « Nouveau » depuis la dernière visite de l'onglet */
+(function(){
+  var K='adg-news-seen', seen='2026-11-17';
+  try{seen=localStorage.getItem(K)||seen}catch(e){}
+  document.querySelectorAll('[data-news-latest]').forEach(function(a){
+    if(a.dataset.newsLatest>seen){var d=a.querySelector('.news-dot');if(d)d.hidden=false;}
+  });
+  var band=document.querySelector('.news-band');
+  if(band&&band.dataset.newsLatest>seen&&!document.querySelector('.news-tab')){band.hidden=false;
+    band.querySelector('.nb-x').addEventListener('click',function(){band.hidden=true;try{localStorage.setItem(K,band.dataset.newsLatest)}catch(e){}});}
+  var tab=document.querySelector('.news-tab');
+  if(!tab)return;
+  tab.querySelectorAll('tr[data-d]').forEach(function(r){
+    if(r.dataset.d>seen){r.classList.add('is-new');r.querySelector('.nw-new').hidden=false;}
+  });
+  document.querySelectorAll('.news-dot').forEach(function(d){d.hidden=true});
+  try{localStorage.setItem(K,tab.dataset.newsLatest)}catch(e){}
+})();

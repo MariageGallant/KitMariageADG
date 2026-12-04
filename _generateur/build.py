@@ -4,6 +4,8 @@
 import sys, os, re, html, json, importlib.util, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nouvelles as NEWS
 
 def load(lang):
     p = os.path.join(SRC, f"contenu_{lang}.py")
@@ -40,6 +42,13 @@ UI = {
    search_none="Aucun résultat. Essayez un autre mot, ou écrivez-nous à mariage@gallant.qc.ca.",
    search_hint="Tapez un mot-clé pour trouver l'information dans toutes les rubriques.",
    close="Fermer",
+   news_t="Nouvelles", news_slug="nouvelles", news_h1="Nouvelles du kit",
+   news_lede="Ce qui a été ajouté ou mis à jour sur ce site, du plus récent au plus ancien.",
+   news_new="Nouveau", news_home="Nouvelles du kit", news_date="Date", news_what="Ce qui a changé",
+   news_docs="Documents mis à jour", news_nodoc="Aucun document",
+   news_dl_note="Vous avez téléchargé un document avant la date indiquée? Téléchargez-en la nouvelle version pour avoir l'information à jour.",
+   news_band="Vous avez déjà consulté le kit? Vérifiez ce qui a changé avant de continuer.", news_band_go="Voir les changements",
+   news_ann="À la une", news_seen_note="Les mises à jour ajoutées depuis votre dernière visite de cette page sont marquées « Nouveau ».",
  ),
  "en": dict(
    html_lang="en-CA", other="fr", other_label="Français",
@@ -66,6 +75,13 @@ UI = {
    search_none="No results. Try another word, or write to us at mariage@gallant.qc.ca.",
    search_hint="Type a keyword to find information across all sections.",
    close="Close",
+   news_t="What's new", news_slug="whats-new", news_h1="What's new in the kit",
+   news_lede="What has been added or updated on this site, from newest to oldest.",
+   news_new="New", news_home="What's new", news_date="Date", news_what="What changed",
+   news_docs="Updated documents", news_nodoc="No documents",
+   news_dl_note="Downloaded a document before the date shown? Download the new version to have the latest information.",
+   news_band="Already looked through the kit? Check what has changed before you continue.", news_band_go="See what changed",
+   news_ann="Featured", news_seen_note="Updates added since your last visit to this page are marked \"New\".",
  ),
 }
 
@@ -177,6 +193,8 @@ SALON_HOME = {"fr": "Salon des Mariés · 16 janvier 2027", "en": "Wedding Show 
 
 ICON_CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
 ICON_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+ICON_BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+NEWS_LATEST = max([n["date"] for n in NEWS.NOUVELLES] + ([NEWS.ANNONCE["date"]] if NEWS.ANNONCE else []))
 ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
 
 class Lang:
@@ -398,10 +416,13 @@ def head(title, depth, lang_attr, desc=""):
 def topbar(L, current=None):
     ui = L.ui
     items = "".join(
-        f'<li><a href="{s["slug"]}.html"{" aria-current=\"page\"" if s is current else ""}><span class="n">{i:02d}</span>{esc(s["titre"])}</a></li>'
+        f'<li><a href="{s["slug"]}.html"{" aria-current=\"page\"" if current is not None and s is current else ""}><span class="n">{i:02d}</span>{esc(s["titre"])}</a></li>'
         for i, s in enumerate(L.sections, 1))
     other = ui["other"]
-    other_href = f'../{other}/{current["slug_" + other] if current and ("slug_" + other) in current else "index"}.html' if other in LANGS else None
+    if current == "news":
+        other_href = f'../{other}/{UI[other]["news_slug"]}.html' if other in LANGS else None
+    else:
+        other_href = f'../{other}/{current["slug_" + other] if current and ("slug_" + other) in current else "index"}.html' if other in LANGS else None
     sw = f'<a class="lang" href="{other_href}" lang="{other}">{ui["other_label"]}</a>' if other_href else ""
     return f"""<header class="top">
   <div class="top-in">
@@ -416,8 +437,9 @@ def topbar(L, current=None):
       <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars"></span><span class="m-l">{esc(ui['menu'])}</span></button>
     </nav>
   </div>
+  <div class="news-band" data-news-latest="{NEWS_LATEST}" hidden><div class="nb-in"><span class="s-ic">{ICON_BELL}</span><span class="nb-t">{esc(ui['news_band'])} <span class="nb-d">({esc(ui['updated'])} {fdate(NEWS_LATEST, L.code)})</span></span><a class="nb-go" href="{ui['news_slug']}.html">{esc(ui['news_band_go'])} {ICON_ARR}</a><button class="nb-x" type="button" aria-label="{esc(ui['close'])}">×</button></div></div>
   <div class="menu" id="menu" hidden>
-    <ol>{items}</ol>
+    <ol><li><a class="m-news" href="{ui['news_slug']}.html"{" aria-current=\"page\"" if current == "news" else ""} data-news-latest="{NEWS_LATEST}"><span class="n">{ICON_BELL}</span>{esc(ui['news_t'])}<span class="news-dot" hidden></span></a></li>{items}</ol>
   </div>
 </header>"""
 
@@ -463,6 +485,7 @@ def page_home(L):
     <div class="home-btns">
     <a class="home-cal" href="{L.dates_sec['slug']}.html#agenda"><span class="s-ic">{ICON_CAL}</span>{esc(CAL_UI[L.code]['home'])}<span class="hc-go">{ICON_ARR}</span></a>
     {f'<a class="home-cal" href="{L.salon_sec["slug"]}.html"><span class="s-ic">{ICON_STAR}</span>{esc(SALON_HOME[L.code])}<span class="hc-go">{ICON_ARR}</span></a>' if L.salon_sec else ''}
+    <a class="home-cal home-news" href="{ui['news_slug']}.html" data-news-latest="{NEWS_LATEST}"><span class="s-ic">{ICON_BELL}</span>{esc(ui['news_home'])}<span class="news-dot" hidden>{esc(ui['news_new'])}</span><span class="hc-go">{ICON_ARR}</span></a>
     </div>
   </section>
   <section class="grid-wrap">
@@ -535,6 +558,49 @@ def page_section(L, i, s):
 </main>
 {footer(L)}"""
 
+MOIS = {"fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+        "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+def fdate(d, code):
+    y, m, j = map(int, d.split("-"))
+    return f"{'1er' if j == 1 else j} {MOIS['fr'][m-1]} {y}" if code == "fr" else f"{MOIS['en'][m-1]} {j}, {y}"
+
+def page_news(L):
+    ui, code = L.ui, L.code
+    ann = ""
+    A = NEWS.ANNONCE
+    if A:
+        a = A[code]
+        lien = f'<p class="ann-go"><a href="{a["lien"][1]}">{esc(a["lien"][0])} {ICON_ARR}</a></p>' if a.get("lien") else ""
+        ann = (f'<section class="annonce"><p class="kicker">{esc(ui["news_ann"])}<span class="dot">·</span>{fdate(A["date"], code)}</p>'
+               f'<h2>{esc(a["titre"])}</h2>' + "".join(f"<p>{esc(t)}</p>" for t in a["texte"]) + lien + '</section>')
+    rows = []
+    for n in NEWS.NOUVELLES:
+        docs = "".join(f'<a class="nw-doc" href="../downloads/{code}/{NEWS.DOCS[k][code][1]}" download><span class="s-ic">{ICON_DL}</span>{esc(NEWS.DOCS[k][code][0])}</a>' for k in n["docs"])
+        docs = docs or f'<span class="nw-none">{esc(ui["news_nodoc"])}</span>'
+        rows.append(f'<tr data-d="{n["date"]}"><td class="nw-d">{fdate(n["date"], code)}</td><td class="nw-t"><span class="nw-new" hidden>{esc(ui["news_new"])}</span>{esc(n[code])}</td><td class="nw-docs">{docs}</td></tr>')
+    return f"""{head(f"{ui['news_h1']} · {ui['title_suffix']}", 1, ui['html_lang'])}
+<body class="section news">
+{topbar(L, "news")}
+<main>
+  <section class="sec-head">
+    <p class="kicker"><a href="index.html">{esc(ui['home'])}</a><span class="dot">·</span>{esc(ui['news_t'])}</p>
+    <h1>{esc(ui['news_h1'])}</h1>
+    <p class="lede">{esc(ui['news_lede'])}</p>
+    <span class="rule"></span>
+  </section>
+  <div class="news-body">
+    {ann}
+    <p class="news-dl-note">{esc(ui['news_dl_note'])}</p>
+    <p class="check-note">{esc(ui['news_seen_note'])}</p>
+    <table class="news-tab" data-news-latest="{NEWS_LATEST}">
+      <thead><tr><th scope="col">{esc(ui['news_date'])}</th><th scope="col">{esc(ui['news_what'])}</th><th scope="col">{esc(ui['news_docs'])}</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table>
+  </div>
+  {contact(L)}
+</main>
+{footer(L)}"""
+
 def page_landing():
     btns = []
     for code, lab, sub in (("fr", "Français", "Votre kit de planification"), ("en", "English", "Your planning kit")):
@@ -551,6 +617,7 @@ def page_landing():
     <p class="land-k">Mariages · Weddings</p>
     <h1><span lang="fr">Votre kit de planification</span><span class="sep"></span><span lang="en">Your planning kit</span></h1>
     <div class="choices">{''.join(btns)}</div>
+    <div class="land-news"><span class="s-ic">{ICON_BELL}</span><span>Mis à jour le {fdate(NEWS_LATEST, "fr")} · <a href="fr/{UI['fr']['news_slug']}.html" lang="fr">Vérifiez ce qui a changé</a></span><span class="sep2"></span><span lang="en">Updated {fdate(NEWS_LATEST, "en")} · <a href="en/{UI['en']['news_slug']}.html">Check what has changed</a></span></div>
   </div>
 </main>
 </body></html>"""
@@ -563,6 +630,7 @@ for _f in ("style.css", "app.js"):
 for _c in ("fr", "en"):
     _p = os.path.join(SRC, f"contenu_{_c}.py")
     if os.path.exists(_p): _h.update(open(_p, "rb").read())
+_h.update(NEWS_LATEST.encode())
 ASSET_V = _h.hexdigest()[:8]
 LANGS = {}
 for code in ("fr", "en"):
@@ -581,6 +649,7 @@ write("index.html", page_landing())
 for code, L in LANGS.items():
     LANG_NOW = code
     write(f"{code}/index.html", page_home(L))
+    write(f"{code}/{L.ui['news_slug']}.html", page_news(L))
     for i, s in enumerate(L.sections):
         write(f"{code}/{s['slug']}.html", page_section(L, i, s))
     write(f"assets/search-{code}.js", "window.ADG_IDX=" + json.dumps(L.index(), ensure_ascii=False, separators=(",", ":")) + ";\n")
