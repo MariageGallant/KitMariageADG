@@ -39,8 +39,8 @@ DOCS = {
 # Une ligne par mise à jour : mention générale + documents à télécharger de nouveau (clés de DOCS).
 NOUVELLES = [
  dict(date="2026-12-11", docs=["kit"],
-   fr="Hébergement : précisions sur le tarif des chambres (frais de villégiature de 15 $ par chambre, par nuitée)",
-   en="Accommodations: clarifications on room rates ($15 per room, per night resort fee)"),
+   fr="Hébergement : précisions sur le tarif des chambres (frais de villégiature de 15 $ par chambre, par nuitée, et adulte supplémentaire à 25 $)",
+   en="Accommodations: clarifications on room rates ($15 per room, per night resort fee and $25 per additional adult)"),
  dict(date="2026-12-04", docs=[],
    fr="Ajout de cet onglet Nouvelles et d'une annonce sur les blocs de chambres 2027",
    en="New What's new tab and an announcement about the 2027 room blocks"),
