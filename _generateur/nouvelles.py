@@ -5,22 +5,24 @@
 
 # Annonce mise en évidence en haut de l'onglet (mettre None pour la retirer).
 ANNONCE = {
- "date": "2026-12-04",
+ "date": "2026-12-13",
  "fr": dict(
-   titre="Blocs de chambres des mariages 2027 : où en sommes-nous?",
+   titre="Blocs de chambres et souper du Salon : où en sommes-nous?",
    texte=[
-     "Nous préparons présentement les blocs de chambres des mariages de 2027. Les couples qui se marient en début de saison devraient recevoir le lien de réservation de leur bloc d'ici une semaine, au plus tard. Les autres suivront peu de temps après.",
-     "Notre changement de système de réservation a un peu retardé les opérations liées aux chambres, mais nous avons bien repris le rythme. Vous n'avez aucune inquiétude à avoir : vous recevrez votre lien en temps voulu.",
+     "Tous les blocs de chambres des mariages de 2027 ont maintenant été envoyés par courriel.",
+     "Souper dégustation du Salon des Mariés : si vous avez réservé votre place au plus tard le 11 décembre, vous avez reçu par courriel une facture qui contient un lien pour effectuer le paiement (pensez à vérifier aussi vos courriers indésirables). Le paiement est attendu d'ici le 18 décembre.",
+     "Vous n'avez pas encore réservé? Un courriel vous a été envoyé le 12 décembre : il suffit d'y répondre, et nous vous transmettrons un lien pour réserver votre place. Les places restantes sont limitées : premier arrivé, premier servi.",
    ],
-   lien=("Tout savoir sur votre bloc de chambres", "hebergement.html#votre-bloc-de-chambres"),
+   lien=("Tout savoir sur le souper dégustation", "salon-des-maries.html#souper-degustation"),
  ),
  "en": dict(
-   titre="2027 wedding room blocks: where things stand",
+   titre="Room blocks and Wedding Show dinner: where things stand",
    texte=[
-     "We are currently setting up the room blocks for our 2027 weddings. Couples getting married early in the season should receive the booking link for their block within the next week at the latest. The others will follow shortly after.",
-     "Our change of reservation system slightly delayed our room operations, but we are now fully back on track. There is no need to worry: you will receive your link in good time.",
+     "All the room blocks for our 2027 weddings have now been sent by email.",
+     "Wedding Show Tasting Dinner: if you booked your seat by December 11, you have received an invoice by email with a link to make your payment (please check your junk mail folder too). Payment is due by December 18.",
+     "Haven't booked yet? We sent you an email on December 12: simply reply to it, and we will send you a link to book your seat. Remaining seats are limited and offered on a first-come, first-served basis.",
    ],
-   lien=("All about your room block", "accommodations.html#your-room-block"),
+   lien=("All about the Tasting Dinner", "wedding-show.html#tasting-dinner"),
  ),
 }
 
@@ -38,8 +40,11 @@ DOCS = {
 
 # Une ligne par mise à jour : mention générale + documents à télécharger de nouveau (clés de DOCS).
 NOUVELLES = [
+ dict(date="2026-12-13", docs=["kit"],
+   fr="Salon des Mariés : mise à jour sur la réservation et le paiement du souper dégustation; annonce sur l'envoi des blocs de chambres 2027",
+   en="Wedding Show: update on Tasting Dinner bookings and payment; announcement on the 2027 room blocks being sent"),
  dict(date="2026-12-11", docs=["kit"],
-   fr="Hébergement : précisions sur le tarif des chambres (frais de villégiature de 15 $ par chambre, par nuitée, et adulte supplémentaire à 25 $)",
+   fr="Hébergement : précisions sur le tarif des chambres (frais de villégiature de 15\u00a0$ par chambre, par nuitée, et adulte supplémentaire à 25\u00a0$)",
    en="Accommodations: clarifications on room rates ($15 per room, per night resort fee and $25 per additional adult)"),
  dict(date="2026-12-04", docs=[],
    fr="Ajout de cet onglet Nouvelles et d'une annonce sur les blocs de chambres 2027",

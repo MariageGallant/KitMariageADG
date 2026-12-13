@@ -48,6 +48,8 @@ UI = {
    news_docs="Documents mis à jour", news_nodoc="Aucun document",
    news_dl_note="Vous avez téléchargé un document avant la date indiquée? Téléchargez-en la nouvelle version pour avoir l'information à jour.",
    news_band="Vous avez déjà consulté le kit? Vérifiez ce qui a changé avant de continuer.", news_band_go="Voir les changements",
+   mail_tip_t="Vos courriels",
+   mail_tip="Pour faciliter le suivi de votre mariage, indiquez-en toujours la date dans l'objet de vos courriels. Et lorsque vous écrivez à un autre membre de notre équipe à propos de votre mariage, ajoutez mariage@gallant.qc.ca en copie : nous tenons à vous accompagner le mieux possible.",
    news_ann="À la une", news_seen_note="Les mises à jour ajoutées depuis votre dernière visite de cette page sont marquées « Nouveau ».",
  ),
  "en": dict(
@@ -81,6 +83,8 @@ UI = {
    news_docs="Updated documents", news_nodoc="No documents",
    news_dl_note="Downloaded a document before the date shown? Download the new version to have the latest information.",
    news_band="Already looked through the kit? Check what has changed before you continue.", news_band_go="See what changed",
+   mail_tip_t="Your emails",
+   mail_tip="To help us follow your wedding closely, please always include your wedding date in the subject line of your emails. And when you write to another member of our team about your wedding, kindly copy mariage@gallant.qc.ca: we want to make sure we support you as best we can.",
    news_ann="Featured", news_seen_note="Updates added since your last visit to this page are marked \"New\".",
  ),
 }
@@ -413,6 +417,10 @@ def head(title, depth, lang_attr, desc=""):
 <link rel="stylesheet" href="{r}assets/style.css?v={ASSET_V}">
 </head>"""
 
+ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>'
+def mail_link(t):
+    return re.sub(r"\b([\w.-]+@gallant\.qc\.ca)\b", r'<a href="mailto:\1">\1</a>', t)
+
 def topbar(L, current=None):
     ui = L.ui
     items = "".join(
@@ -441,7 +449,8 @@ def topbar(L, current=None):
   <div class="menu" id="menu" hidden>
     <ol><li><a class="m-news" href="{ui['news_slug']}.html"{" aria-current=\"page\"" if current == "news" else ""} data-news-latest="{NEWS_LATEST}"><span class="n">{ICON_BELL}</span>{esc(ui['news_t'])}<span class="news-dot" hidden></span></a></li>{items}</ol>
   </div>
-</header>"""
+</header>
+<aside class="mail-tip"><div class="mt-in"><p><span class="s-ic">{ICON_MAIL}</span><b>{esc(ui['mail_tip_t'])}</b> · {mail_link(esc(ui['mail_tip']))}</p></div></aside>"""
 
 def contact(L):
     ui = L.ui
