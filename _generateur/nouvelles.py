@@ -10,7 +10,7 @@ ANNONCE = {
    titre="Blocs de chambres et souper du Salon : où en sommes-nous?",
    texte=[
      "Tous les blocs de chambres des mariages de 2027 ont maintenant été envoyés par courriel.",
-     "Souper dégustation du Salon des Mariés : si vous avez réservé votre place au plus tard le 11 décembre, vous avez reçu par courriel une facture qui contient un lien pour effectuer le paiement. Le paiement est attendu d'ici le 18 décembre.",
+     "Souper dégustation du Salon des Mariés : si vous avez réservé votre place au plus tard le 11 décembre, vous avez reçu par courriel une facture qui contient un lien pour effectuer le paiement (pensez à vérifier aussi vos courriers indésirables). Le paiement est attendu d'ici le 18 décembre.",
      "Vous n'avez pas encore réservé? Un courriel vous a été envoyé le 12 décembre : il suffit d'y répondre, et nous vous transmettrons un lien pour réserver votre place. Les places restantes sont limitées : premier arrivé, premier servi.",
    ],
    lien=("Tout savoir sur le souper dégustation", "salon-des-maries.html#souper-degustation"),
@@ -19,7 +19,7 @@ ANNONCE = {
    titre="Room blocks and Wedding Show dinner: where things stand",
    texte=[
      "All the room blocks for our 2027 weddings have now been sent by email.",
-     "Wedding Show Tasting Dinner: if you booked your seat by December 11, you have received an invoice by email with a link to make your payment. Payment is due by December 18.",
+     "Wedding Show Tasting Dinner: if you booked your seat by December 11, you have received an invoice by email with a link to make your payment (please check your junk mail folder too). Payment is due by December 18.",
      "Haven't booked yet? We sent you an email on December 12: simply reply to it, and we will send you a link to book your seat. Remaining seats are limited and offered on a first-come, first-served basis.",
    ],
    lien=("All about the Tasting Dinner", "wedding-show.html#tasting-dinner"),
