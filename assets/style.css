@@ -302,3 +302,12 @@ svg{width:100%;height:auto;display:block}
 .land-news .s-ic{width:17px;color:var(--orrose)}
 .land-news .sep2{flex-basis:100%;height:0}
 @media print{.news-band,.land-news{display:none!important}}
+/* Rappel courriels (coin supérieur droit, toutes les pages) */
+.mail-tip{max-width:var(--w);margin:0 auto -18px;padding:12px 24px 0;display:flex;justify-content:flex-end}
+.mt-in{max-width:600px;background:var(--sable);border-left:2px solid var(--cuivre);padding:10px 14px;font-size:12.5px;line-height:1.5;color:var(--charbon)}
+.mt-in p{margin:0}
+.mt-in b{font-weight:600;color:var(--cuivre);letter-spacing:.04em}
+.mt-in .s-ic{display:inline-block;width:15px;vertical-align:-3px;margin-right:6px;color:var(--cuivre)}
+.mt-in .s-ic svg{width:15px;height:15px}
+@media (max-width:700px){.mail-tip{padding:10px 16px 0}.mt-in{max-width:none}}
+@media print{.mail-tip{display:none}}
