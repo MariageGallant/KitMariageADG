@@ -40,6 +40,9 @@ DOCS = {
 
 # Une ligne par mise à jour : mention générale + documents à télécharger de nouveau (clés de DOCS).
 NOUVELLES = [
+ dict(date="2026-12-18", docs=[],
+   fr="Salle, montage et décoration : nouvelle fiche « À l'extérieur : la nature d'abord » (lanternes célestes non permises, seuls les vrais pétales se lancent, idées de rechange)",
+   en="Hall setup and decor: new \"Outdoors: nature comes first\" section (sky lanterns not permitted, only real petals may be tossed, lovely alternatives)"),
  dict(date="2026-12-13", docs=["kit"],
    fr="Salon des Mariés : mise à jour sur la réservation et le paiement du souper dégustation; annonce sur l'envoi des blocs de chambres 2027",
    en="Wedding Show: update on Tasting Dinner bookings and payment; announcement on the 2027 room blocks being sent"),
